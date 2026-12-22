@@ -7,8 +7,8 @@
 ===================================================================== */
 const CONFIG = {
   whatsapp: "522281722199",
-  telefonoVisible: "+52 2281722199",
-  email: "julioyaelcar@gmail.com",
+  telefonoVisible: "228 172 2199",
+  email: "electronica.bitio@gmail.com",
   horario: "Lun a Vie: 7:00–15:00 · Sáb: 6:00–15:00",
   direccion: "Carr. Nueva Xalapa-Coatepec 108, Coatepec, 91500 Coatepec, Ver.",
   mapa: "https://maps.google.com/maps?q=Carr.%20Nueva%20Xalapa-Coatepec%20108%2C%20Coatepec%2C%2091500%20Coatepec%2C%20Ver.&t=&z=16&ie=UTF8&iwloc=&output=embed",
