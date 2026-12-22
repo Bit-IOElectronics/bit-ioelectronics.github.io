@@ -1,10 +1,4 @@
-/* =====================================================================
-   BIT-IO — SCRIPT COMPLETO CON INTEGRACIÓN GOOGLE SHEETS & DRIVE
-===================================================================== */
 
-/* =====================================================================
-   1) CONFIGURACIÓN GENERAL
-===================================================================== */
 const CONFIG = {
   whatsapp: "522281722199",
   telefonoVisible: "228 172 2199",
@@ -25,9 +19,6 @@ const CONFIG = {
   }
 };
 
-/* =====================================================================
-   2) GRUPOS, SUBCATEGORÍAS Y CATÁLOGO DE RESPALDO
-===================================================================== */
 const GRUPOS = [
   {
     id: "pasivos", nombre: "Pasivos",
@@ -89,9 +80,7 @@ let PRODUCTOS = [
   { id: "esp32", sub: "esp32", nombre: "ESP32 DevKit WiFi + Bluetooth", categoria: "Microcontroladores", descripcion: "Doble núcleo y conectividad inalámbrica para IoT.", precio: 185, stock: 11 }
 ];
 
-/* =====================================================================
-   3) PROYECTOS DE GITHUB
-===================================================================== */
+
 const PROYECTOS_GITHUB = [
   { titulo: "Primer circuito: LED parpadeante con Arduino", nivel: "Básico",
     descripcion: "Guía paso a paso para prender y apagar un LED desde el código, con el circuito comentado pieza por pieza.", enlace: "#" },
@@ -101,9 +90,6 @@ const PROYECTOS_GITHUB = [
     descripcion: "Lee temperatura y humedad y consúltala desde tu celular por WiFi con una página sencilla.", enlace: "#" }
 ];
 
-/* =====================================================================
-   4) UTILIDADES E ÍCONOS
-===================================================================== */
 const $ = sel => document.querySelector(sel);
 const $$ = sel => Array.from(document.querySelectorAll(sel));
 
@@ -126,9 +112,6 @@ const ICONOS_CATEGORIA = {
   "Actuadores":         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="11" height="9" rx="2"/><path d="M17 11h4M17 14h4M12 17v4M9 21h6"/><circle cx="11.5" cy="12.5" r="1.8"/></svg>'
 };
 
-/* =====================================================================
-   5) CATÁLOGO: grupos, subcategorías, tarjetas
-===================================================================== */
 let grupoActivo   = "Todas";
 let subActiva     = null;
 let textoBusqueda = "";
@@ -285,9 +268,6 @@ function irACategoria(grupoId) {
   $("#catalogo").scrollIntoView({ behavior: "smooth" });
 }
 
-/* =====================================================================
-   5b) MODAL DE DETALLE
-===================================================================== */
 let detalleIdActual = null;
 let detalleVariante = null;
 
@@ -458,9 +438,6 @@ function animarIconoCarrito() {
   btn.addEventListener("animationend", () => btn.classList.remove("carrito-pop"), { once: true });
 }
 
-/* =====================================================================
-   6) GITHUB
-===================================================================== */
 function renderGithub() {
   const contenedor = $("#grid-github");
   contenedor.innerHTML = PROYECTOS_GITHUB.map((proyecto, i) => `
@@ -476,9 +453,7 @@ function renderGithub() {
   $$("#grid-github [data-revelar]").forEach(el => observador.observe(el));
 }
 
-/* =====================================================================
-   7) CARRITO + ENVÍO AUTOMÁTICO A SHEETS
-===================================================================== */
+
 let carrito = {};
 try { carrito = JSON.parse(localStorage.getItem("bitio_carrito")) || {}; } catch(e) { carrito = {}; }
 
@@ -664,9 +639,7 @@ function enviarPedidoWhatsApp() {
   window.open(linkWhatsApp(mensaje), "_blank");
 }
 
-/* =====================================================================
-   8) APARTADOS
-===================================================================== */
+
 function poblarSelect() {
   const select = $("#apartado-producto");
   select.innerHTML = "";
@@ -741,9 +714,7 @@ function enviarApartado(evento) {
 
 $("#apartado-producto").addEventListener("change", actualizarLimiteApartado);
 
-/* =====================================================================
-   9) MENÚ MÓVIL
-===================================================================== */
+
 function alternarMenu() {
   const abierto = document.body.classList.toggle("menu-abierto");
   $("#btn-menu").setAttribute("aria-expanded", abierto);
@@ -754,9 +725,7 @@ function cerrarMenu() {
 }
 $$("#nav-enlaces a").forEach(a => a.addEventListener("click", cerrarMenu));
 
-/* =====================================================================
-   10) TEMA OSCURO / CLARO
-===================================================================== */
+
 function alternarTema() {
   const claro = document.documentElement.classList.toggle("tema-claro");
   try { localStorage.setItem("bitio_tema", claro ? "claro" : "oscuro"); } catch(e) {}
@@ -764,17 +733,13 @@ function alternarTema() {
   if (meta) meta.content = claro ? "#ffffff" : "#0b0e13";
 }
 
-/* =====================================================================
-   11) BUSCADOR
-===================================================================== */
+
 $("#buscador").addEventListener("input", e => {
   textoBusqueda = e.target.value;
   renderCatalogo();
 });
 
-/* =====================================================================
-   12) SCROLL REVEAL + BRILLO EN TARJETAS
-===================================================================== */
+
 const observador = new IntersectionObserver(entradas => {
   entradas.forEach(entrada => {
     if (entrada.isIntersecting) {
@@ -806,9 +771,6 @@ if (window.matchMedia("(hover: hover)").matches) {
   });
 }
 
-/* =====================================================================
-   13) TECLADO: Esc + trampa de Tab
-===================================================================== */
 $("#carrito-overlay").addEventListener("click", cerrarCarrito);
 $("#apartado-fondo").addEventListener("click", e => { if (e.target === e.currentTarget) cerrarApartado(); });
 
@@ -830,9 +792,6 @@ document.addEventListener("keydown", e => {
   else if (!e.shiftKey && document.activeElement === ultimo)  { e.preventDefault(); primero.focus(); }
 });
 
-/* =====================================================================
-   14) CARGA COMPLETA DESDE GOOGLE SHEETS (productos, variantes y fotos)
-===================================================================== */
 function leerCSV(texto) {
   const filas = [];
   let fila = [], campo = "", comillas = false;
@@ -925,9 +884,6 @@ async function cargarDesdeHoja() {
   }
 }
 
-/* =====================================================================
-   15) CONFIGURACIÓN EN LA PÁGINA
-===================================================================== */
 function aplicarConfig() {
   const wa = linkWhatsApp("Hola Bit-IO, me gustaría saber más sobre sus productos y servicios.");
   ["#whatsapp-flotante","#contacto-whatsapp","#pie-whatsapp","#pie-whatsapp-numero"].forEach(s => {
@@ -955,9 +911,6 @@ function aplicarConfig() {
   $("#anio").textContent = new Date().getFullYear();
 }
 
-/* =====================================================================
-   16) ARRANQUE
-===================================================================== */
 function verificarEnlaceDirecto() {
   const params = new URLSearchParams(window.location.search);
   const prodId = params.get("producto");
